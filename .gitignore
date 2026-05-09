@@ -1,0 +1,70 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# pytest / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.cache
+.tox/
+.hypothesis/
+coverage.xml
+*.cover
+
+# Environments
+.env
+.env.*
+.venv
+venv/
+env/
+ENV/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# pytruth runtime outputs
+results/
+*.bias.json
+*.bias.md
+
+# Model artifacts
+*.bin
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+checkpoints/
+judge-out/
+runs/
+
+# Local logs
+*.log
+/tmp/

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>pytruth</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="logo">⊙</span>
+      <span class="name">pytruth</span>
+      <span class="tagline">measure &amp; remove judge bias</span>
+    </div>
+    <nav>
+      <a href="#score" class="tab active" data-tab="score">score</a>
+      <a href="#compare" class="tab" data-tab="compare">compare</a>
+      <a href="#probe" class="tab" data-tab="probe">probe</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- SCORE -->
+    <section id="score" class="panel active">
+      <div class="row">
+        <label for="score-prompt">prompt</label>
+        <textarea id="score-prompt" placeholder="What is the capital of France?" rows="2"></textarea>
+      </div>
+      <div class="row">
+        <label for="score-response">response</label>
+        <textarea id="score-response" placeholder="The capital of France is Paris." rows="6"></textarea>
+      </div>
+      <div class="row toolbar">
+        <button id="score-run" class="primary">score</button>
+        <span class="hint">→ runs the judge once and returns the score distribution</span>
+      </div>
+      <div id="score-output" class="output"></div>
+    </section>
+
+    <!-- COMPARE -->
+    <section id="compare" class="panel">
+      <div class="row">
+        <label for="compare-prompt">prompt</label>
+        <textarea id="compare-prompt" rows="2"></textarea>
+      </div>
+      <div class="row two-col">
+        <div>
+          <label for="compare-a">option A</label>
+          <textarea id="compare-a" rows="6"></textarea>
+        </div>
+        <div>
+          <label for="compare-b">option B</label>
+          <textarea id="compare-b" rows="6"></textarea>
+        </div>
+      </div>
+      <div class="row toolbar">
+        <button id="compare-run" class="primary">compare</button>
+        <label class="check">
+          <input type="checkbox" id="compare-invariance" checked>
+          invariance check
+        </label>
+        <span class="hint">→ pairwise score with optional orbit-stability test</span>
+      </div>
+      <div id="compare-output" class="output"></div>
+    </section>
+
+    <!-- PROBE -->
+    <section id="probe" class="panel">
+      <div class="row two-col">
+        <div>
+          <label for="probe-domain">domain</label>
+          <select id="probe-domain">
+            <option value="general">general</option>
+            <option value="math">math</option>
+            <option value="code">code</option>
+            <option value="summarization">summarization</option>
+            <option value="support">support</option>
+            <option value="creative">creative</option>
+          </select>
+        </div>
+        <div>
+          <label for="probe-suite">suite</label>
+          <select id="probe-suite">
+            <option value="quick">quick</option>
+            <option value="standard" selected>standard</option>
+            <option value="full">full</option>
+          </select>
+        </div>
+      </div>
+      <div class="row toolbar">
+        <button id="probe-run" class="primary">run probe</button>
+        <span class="hint">→ runs surface perturbations + cognitive probes + L6 consistency</span>
+      </div>
+      <div id="probe-output" class="output"></div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="judge-info" id="judge-info">judge: loading…</span>
+    <span class="version">pytruth v0.1.0</span>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

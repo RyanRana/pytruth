@@ -1,0 +1,57 @@
+# LLM Judge Bias Detection Framework Configuration
+
+# Judge models to evaluate
+judges:
+  openai:
+    model: "gpt-4o"
+    temperature: 0.0
+    max_tokens: 1024
+    requests_per_minute: 60
+  anthropic:
+    model: "claude-sonnet-4-20250514"
+    temperature: 0.0
+    max_tokens: 1024
+    requests_per_minute: 60
+
+# Perturbation settings
+perturbations:
+  deterministic:
+    enabled_types:
+      - contractions
+      - spelling_variants
+      - numeral_forms
+      - formatting
+      - whitespace
+      - punctuation
+      - markdown
+      - case_style
+  paraphrase:
+    model: "gpt-4o"
+    variants_per_input: 5
+
+# Verification thresholds
+verification:
+  embedding:
+    model: "all-MiniLM-L6-v2"
+    threshold: 0.95
+  nli:
+    model: "roberta-large-mnli"
+    entailment_threshold: 0.9
+
+# Analysis settings
+analysis:
+  significance_level: 0.05
+  correction_method: "fdr_bh"  # Benjamini-Hochberg FDR
+  bootstrap_iterations: 1000
+  min_effect_size: 0.2  # Cohen's d threshold for "meaningful" bias
+
+# Experiment settings
+experiment:
+  prompt_sensitivity:
+    num_prompt_variants: 50
+    samples_per_variant: 20
+  perturbation_study:
+    samples_per_perturbation: 100
+  adversarial:
+    search_iterations: 10
+    samples_per_iteration: 50
